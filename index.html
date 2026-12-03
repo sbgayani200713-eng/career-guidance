@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}CareerPath – Career Guidance After 10th Standard in India{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge badge-purple">For Class 10 Students &amp; Parents • India &amp; Telangana</span>
+      <h1>
+        Plan Your Future After 10th With
+        <span class="hero-highlight">Clarity &amp; Confidence</span>
+      </h1>
+      <p class="hero-lead">
+        Confused between MPC, BiPC, MEC, CEC, HEC, Polytechnic Diploma, or ITI?
+        Explore verified Indian education pathways, Telangana admissions, scholarships,
+        and unbiased AI guidance — all in one student-friendly place.
+      </p>
+
+      <div class="hero-actions">
+        <a href="{{ url_for('pages.assessment') }}" class="btn btn-primary">Take Career Test</a>
+        <a href="{{ url_for('pages.careers') }}" class="btn btn-secondary">Explore Careers</a>
+        <a href="{{ url_for('pages.chatbot') }}" class="btn btn-soft-purple">Ask AI Chatbot</a>
+      </div>
+
+      <div class="hero-trust-points">
+        <span>&#10003; Verified Official Portals</span>
+        <span>&#10003; Telangana + Pan-India Focus</span>
+        <span>&#10003; Unbiased Guidance for Every Stream</span>
+      </div>
+    </div>
+
+    <div class="hero-illustration">
+      <img
+        src="{{ url_for('static', filename='img/hero-illustration.svg') }}"
+        alt="CareerPath dashboard illustration showing Intermediate, Polytechnic, AI Guidance, and Verified Portals"
+        style="width: 100%; height: auto;"
+      >
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom: 1.5rem;">
+  <div class="container">
+    <div class="trust-strip">
+      <div class="notice-box notice-verified">
+        <strong>Verified Educational Facts:</strong> Stream subjects, eligibility rules, entrance exams
+        (TG POLYCET, TS ITI, JEE Main, NEET-UG, CLAT), colleges, and scholarships link directly to
+        official government and institutional websites. Fees and dates are never guessed.
+      </div>
+      <div class="notice-box notice-ai">
+        <strong>AI-Generated Recommendations:</strong> Our Gemini-powered Career Assessment and Chatbot
+        offer personalized ideas in simple English. Remember: a short quiz is only a reflection tool and
+        never definitively decides your future.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-blue">Step 1: Know Your Options After Class 10</span>
+      <h2>Three Major Education Tracks After 10th Standard</h2>
+      <p>Every path has real value depending on your interests, strengths, and timeline.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <span class="badge badge-blue">2 Years • 10+2 Academic</span>
+        <h3>Intermediate Streams</h3>
+        <p>
+          Choose from <strong>MPC, BiPC, MEC, CEC, or HEC</strong> under TGBIE / CBSE / ICSE to prepare
+          for Engineering, Medicine, Commerce, Law, Design, or Degree courses.
+        </p>
+        <div class="card-footer">
+          <a href="{{ url_for('pages.pathways') }}?category=Intermediate" class="btn btn-secondary btn-sm">Compare 5 Streams</a>
+          <span class="badge badge-verified">Official: TGBIE</span>
+        </div>
+      </article>
+
+      <article class="card card-purple">
+        <span class="badge badge-purple">3 Years • Practical Tech</span>
+        <h3>Polytechnic Diploma</h3>
+        <p>
+          Hands-on engineering &amp; pharmacy diplomas right after 10th via <strong>TG POLYCET</strong>.
+          Work as a Junior Engineer or enter 2nd-year B.Tech later via ECET.
+        </p>
+        <div class="card-footer">
+          <a href="{{ url_for('pages.pathways') }}?category=Polytechnic+Diploma" class="btn btn-soft-purple btn-sm">View Diploma Guide</a>
+          <span class="badge badge-verified">Official: SBTET</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-blue">1–2 Years • Job-Ready Skills</span>
+        <h3>ITI &amp; Vocational Courses</h3>
+        <p>
+          Skill-focused trades (Electrician, Fitter, COPA, ATC) with <strong>merit-based admission</strong>
+          on SSC marks in Telangana — great for early earning and apprenticeships.
+        </p>
+        <div class="card-footer">
+          <a href="{{ url_for('pages.pathways') }}?category=ITI+%26+Vocational" class="btn btn-secondary btn-sm">Explore ITI &amp; Voc</a>
+          <span class="badge badge-verified">Official: DET TS</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge badge-purple">Complete Career Toolkit</span>
+      <h2>Everything You Need to Make an Informed Choice</h2>
+      <p>Explore step by step — from understanding yourself to checking colleges and scholarships.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card card-purple">
+        <span class="badge badge-ai">AI Powered</span>
+        <h3>AI Career Assessment</h3>
+        <p>Answer questions on your interests, favourite subjects, strengths, and budget to receive tailored post-10th recommendations.</p>
+        <div class="card-footer">
+          <a href="{{ url_for('pages.assessment') }}" class="btn btn-primary btn-sm">Start Quiz</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-verified">Verified Data</span>
+        <h3>Career Exploration</h3>
+        <p>Discover 9 career fields: Engineering, Medicine, Commerce, Law, Design, Govt Jobs, Agriculture, Technology, and Creative Careers.</p>
+        <div class="card-footer">
+          <a href="{{ url_for('pages.careers') }}" class="btn btn-secondary btn-sm">Browse 9 Domains</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-verified">Verified Data</span>
+        <h3>College Explorer</h3>
+        <p>Filter Government Polytechnics, ITIs, Junior Colleges, and national institutes by state, district, and course with official links.</p>
+        <div class="card-footer">
+          <a href="{{ url_for('pages.colleges') }}" class="btn btn-secondary btn-sm">Search Colleges</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-verified">Verified Data</span>
+        <h3>Scholarship Finder</h3>
+        <p>Check eligibility and official links for Telangana ePASS, NSP NMMSS, AICTE Pragati &amp; Saksham, CBSE Single Girl Child, and CSR grants.</p>
+        <div class="card-footer">
+          <a href="{{ url_for('pages.scholarships') }}" class="btn btn-secondary btn-sm">Find Scholarships</a>
+        </div>
+      </article>
+
+      <article class="card card-purple">
+        <span class="badge badge-ai">AI Powered</span>
+        <h3>AI Career Chatbot</h3>
+        <p>Ask doubts in simple English — like MPC vs Polytechnic or scholarship eligibility — and get clear, unbiased guidance.</p>
+        <div class="card-footer">
+          <a href="{{ url_for('pages.chatbot') }}" class="btn btn-soft-purple btn-sm">Chat Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-blue">Telangana Spotlight</span>
+        <h3>State Portals At a Glance</h3>
+        <p>Quick access to TGBIE (Inter), TG POLYCET (Diploma), TS ITI (Trades), DOST (Degree), and Telangana ePASS (Fee Reimbursement).</p>
+        <div class="card-footer">
+          <a href="{{ url_for('pages.colleges') }}?state=Telangana" class="btn btn-secondary btn-sm">Telangana Colleges</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}
