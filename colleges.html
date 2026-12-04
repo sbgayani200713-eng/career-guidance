@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}College Explorer – CareerPath{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-verified">Verified Official Portals • Telangana &amp; India</span>
+    <h1>College &amp; Polytechnic Explorer</h1>
+    <p>
+      Filter government polytechnics, ITIs, junior colleges, state universities, and national institutes
+      by state, district, and course stream. Fee details link directly to official counselling portals so
+      nothing is guessed or outdated.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-panel">
+      <div class="filter-row">
+        <div class="form-group">
+          <label for="college-state">State</label>
+          <select id="college-state" class="select">
+            <option value="all">All States</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="college-district">District</label>
+          <select id="college-district" class="select">
+            <option value="all">All Districts</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="college-course">Course / Stream</label>
+          <select id="college-course" class="select">
+            <option value="all">All Courses</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="college-search">Keyword</label>
+          <input id="college-search" class="input" type="search" placeholder="e.g., Masab Tank, NIT, Medical, DOST">
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="college-count">Loading institutions...</span>
+      <span id="college-source"></span>
+    </div>
+
+    <div id="college-error" class="notice-box notice-error hidden" role="alert"></div>
+    <div id="college-grid" class="grid-2"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/colleges.js') }}"></script>
+{% endblock %}

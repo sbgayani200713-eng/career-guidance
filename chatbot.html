@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}AI Career Chatbot – CareerPath{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-ai">Simple English • Unbiased Career Guidance</span>
+    <h1>AI Career Chatbot</h1>
+    <p>
+      Ask any question about Class 10 streams, Polytechnic, ITI, entrance exams, or scholarships in
+      simple English. Remember to double-check official admission dates and fees on government portals.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container chat-layout">
+    <aside class="card">
+      <h3>Try Asking</h3>
+      <p style="font-size: 0.9rem;">Click any question below to ask immediately:</p>
+      <div style="margin-top: 0.35rem;">
+        <button class="prompt-pill" type="button" data-prompt="What is the difference between MPC and Polytechnic Diploma in Telangana?">
+          MPC vs Polytechnic Diploma in Telangana?
+        </button>
+        <button class="prompt-pill" type="button" data-prompt="What are my career options after 10th if I do not like Mathematics?">
+          Options after 10th without Maths?
+        </button>
+        <button class="prompt-pill" type="button" data-prompt="Which scholarships can Telangana students apply for after 10th?">
+          Telangana scholarships after 10th?
+        </button>
+        <button class="prompt-pill" type="button" data-prompt="How can I join ITI or earn early after Class 10?">
+          ITI &amp; early job pathways?
+        </button>
+        <button class="prompt-pill" type="button" data-prompt="How do I prepare for Law (CLAT) or Design (NID/NIFT) after 10th?">
+          How to enter Law or Design?
+        </button>
+      </div>
+      <div class="notice-box notice-verified" style="font-size: 0.85rem; margin-top: 0.5rem;">
+        <strong>Fact Check Rule:</strong> AI advice is never a substitute for official circulars. Check
+        <a href="https://tgbie.cgg.gov.in" target="_blank" rel="noopener noreferrer">TGBIE</a>,
+        <a href="https://tgpolycet.nic.in" target="_blank" rel="noopener noreferrer">TG POLYCET</a>, and
+        <a href="https://telanganaepass.cgg.gov.in" target="_blank" rel="noopener noreferrer">ePASS</a>.
+      </div>
+    </aside>
+
+    <div class="chat-box" aria-label="AI Career Chatbot conversation">
+      <div id="chat-messages" class="chat-messages" aria-live="polite">
+        <div class="chat-bubble bot">
+          <div style="margin-bottom:0.4rem;">
+            <span class="badge badge-ai">CareerPath AI</span>
+          </div>
+          Hello! I am your CareerPath guidance assistant. Tell me what subjects you like, or ask any doubt about MPC, BiPC, MEC, CEC, HEC, Polytechnic, ITI, colleges, or scholarships after Class 10.
+        </div>
+      </div>
+
+      <div id="chat-error" class="notice-box notice-error hidden" style="margin: 0 0.9rem 0.6rem; padding: 0.6rem 0.9rem;" role="alert"></div>
+
+      <form id="chat-form" class="chat-input-bar">
+        <label for="chat-input" class="skip-link">Ask a career question</label>
+        <input
+          id="chat-input"
+          class="input"
+          type="text"
+          maxlength="1000"
+          placeholder="Ask a question in simple English..."
+          required
+        >
+        <button id="chat-send" type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}

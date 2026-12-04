@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Career Exploration – CareerPath{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-verified">9 Career Domains • Qualifications &amp; Entrance Exams</span>
+    <h1>Explore Careers Across Fields</h1>
+    <p>
+      See how your Class 10 stream leads to careers in Engineering, Medicine, Commerce, Law, Design,
+      Government Jobs, Agriculture, Technology, and Creative Media — with official entrance exam portals.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-panel">
+      <div class="chip-tabs" role="tablist" aria-label="Filter careers by domain">
+        <button class="chip-btn active" data-domain="all" type="button">All 9 Domains</button>
+        <button class="chip-btn" data-domain="Engineering" type="button">Engineering</button>
+        <button class="chip-btn" data-domain="Medicine" type="button">Medicine</button>
+        <button class="chip-btn" data-domain="Commerce" type="button">Commerce</button>
+        <button class="chip-btn" data-domain="Law" type="button">Law</button>
+        <button class="chip-btn" data-domain="Design" type="button">Design</button>
+        <button class="chip-btn" data-domain="Government Jobs" type="button">Government Jobs</button>
+        <button class="chip-btn" data-domain="Agriculture" type="button">Agriculture</button>
+        <button class="chip-btn" data-domain="Technology" type="button">Technology</button>
+        <button class="chip-btn" data-domain="Creative Careers" type="button">Creative Careers</button>
+      </div>
+      <div class="form-group">
+        <label for="career-search">Search careers, skills, or entrance exams</label>
+        <input id="career-search" class="input" type="search" placeholder="e.g., CLAT, NEET, UI/UX, Agriculture, Software...">
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="career-count">Loading careers...</span>
+      <span id="career-source"></span>
+    </div>
+
+    <div id="career-error" class="notice-box notice-error hidden" role="alert"></div>
+    <div id="career-grid" class="grid-2"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/careers.js') }}"></script>
+{% endblock %}

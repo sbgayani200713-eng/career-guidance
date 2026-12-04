@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Education Pathways After 10th – CareerPath{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="badge badge-verified">Verified Official Pathways • India &amp; Telangana</span>
+    <h1>Education Pathways After 10th Standard</h1>
+    <p>
+      Compare Intermediate streams (MPC, BiPC, MEC, CEC, HEC), 3-year Polytechnic Diploma courses,
+      and 1–2 year ITI &amp; Vocational tracks. Every pathway includes subjects, eligibility, duration,
+      and further study routes.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-panel">
+      <div class="chip-tabs" role="tablist" aria-label="Filter pathways by category">
+        <button class="chip-btn active" data-category="all" type="button">All Pathways</button>
+        <button class="chip-btn" data-category="Intermediate" type="button">Intermediate (MPC, BiPC, MEC, CEC, HEC)</button>
+        <button class="chip-btn" data-category="Polytechnic Diploma" type="button">Polytechnic Diploma</button>
+        <button class="chip-btn" data-category="ITI & Vocational" type="button">ITI &amp; Vocational</button>
+      </div>
+      <div class="form-group">
+        <label for="pathway-search">Search by subject, exam, or future course</label>
+        <input id="pathway-search" class="input" type="search" placeholder="e.g., Biology, POLYCET, Chartered Accountancy, Electrician...">
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="pathway-count">Loading pathways...</span>
+      <span id="pathway-source"></span>
+    </div>
+
+    <div id="pathway-error" class="notice-box notice-error hidden" role="alert"></div>
+    <div id="pathway-grid" class="grid-2"></div>
+
+    <div style="margin-top: 2.5rem;">
+      <div class="section-header" style="margin-bottom: 1.15rem;">
+        <span class="badge badge-blue">Quick Comparison</span>
+        <h2>Intermediate vs. Polytechnic Diploma vs. ITI</h2>
+        <p>Side-by-side summary based on official Telangana &amp; Indian board guidelines.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Track</th>
+              <th>Duration</th>
+              <th>Admission Basis (Telangana)</th>
+              <th>Focus</th>
+              <th>After Completion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Intermediate (MPC, BiPC, MEC, CEC, HEC)</strong></td>
+              <td>2 Years</td>
+              <td>Class 10 / SSC pass (TGBIE / CBSE / ICSE)</td>
+              <td>Academic theory + entrance exam preparation</td>
+              <td>B.Tech, MBBS, B.Com, BBA, B.A., B.Sc., Law, Design</td>
+            </tr>
+            <tr>
+              <td><strong>Polytechnic Diploma</strong></td>
+              <td>3 Years</td>
+              <td>TG POLYCET rank (Class 10 Maths required for Engg)</td>
+              <td>Practical engineering / pharmacy labs &amp; industry training</td>
+              <td>Junior Engineer jobs OR 2nd-year B.Tech via TG ECET</td>
+            </tr>
+            <tr>
+              <td><strong>ITI &amp; Vocational</strong></td>
+              <td>1–2 Years</td>
+              <td>Merit-based on Class 10 marks (DET Telangana, no entrance test)</td>
+              <td>Hands-on skilled trades &amp; ATC workshops</td>
+              <td>Apprenticeships, technician jobs, or lateral diploma entry</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pathways.js') }}"></script>
+{% endblock %}
